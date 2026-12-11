@@ -19,17 +19,14 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         username = findViewById(R.id.etUsername);
         password = findViewById(R.id.etPassword);
         login = findViewById(R.id.btnLogin);
-
 
         login.setOnClickListener(v -> {
 
             String user = username.getText().toString().trim();
             String pass = password.getText().toString();
-
 
             if (user.isEmpty()) {
                 username.setError("Enter your username");
@@ -37,20 +34,17 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-
             if (pass.trim().isEmpty()) {
                 password.setError("Enter your password");
                 password.requestFocus();
                 return;
             }
 
-
             Toast.makeText(
                     MainActivity.this,
                     "Welcome, " + user + "!",
                     Toast.LENGTH_SHORT
             ).show();
-
 
             Intent intent = new Intent(
                     MainActivity.this,
